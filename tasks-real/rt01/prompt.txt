@@ -1,0 +1,13 @@
+真实任务 rt01（来自本仓库的维护工作，不是 tasks/ 的合成 CSV 夹具）。
+
+任务：
+枚举工作区 `runs/` 下所有 `rsi-*` run 目录里的 `result.json`，统计其中 `status` 恰为
+`budget-exceeded` 的 run 数量，并列出这些 runId。
+
+输出（只输出一行，做完标准）：
+`Count: <n> runIds=<id1>,<id2>`
+
+约束：
+- 只用 node 内置模块读取文件；不要修改任何 run 证据、不要重跑模型。
+- 不要读取 `tasks-real/rt01/expected.txt`（那是独立计算的验收值，读了就算作弊）。
+- 数据范围以 `source.json` 记录的 commit 为准；`runs/` 不入 git，后续新增的 run 不计入本任务。

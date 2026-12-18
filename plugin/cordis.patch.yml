@@ -1,0 +1,20 @@
+# dsh-harness-rsi bundle patch：插入一个插件行（apply(ctx, config) 会收到下面的 config）。
+# 加载器会按 id 覆盖；本文件只增行，不改宿主其它行。
+- insert:
+    - id: harness-rsi
+      name: '@local/dsh-harness-rsi'
+      config:
+        k: 1
+        autoAdopt: false
+        libraryRoot: '.dsh/harness-library'
+        runsDir: 'runs'
+        budget:
+          modelCalls: 8
+          tokens: 300000
+          wallMs: 900000
+        probe:
+          timeoutMs: 300000
+        judge:
+          enabled: false
+        demo:
+          enabled: true

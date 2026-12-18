@@ -1,0 +1,39 @@
+{
+  "taskId": "rt01",
+  "kind": "real-task",
+  "source": "本插件开发仓库的维护工作：统计 runs/ 中预算硬停的实际证据，用于审计 A2（预算硬停）是否真有触发记录。",
+  "measuredAt": "2026-10-22",
+  "measuredAtCommit": "fc9cad7",
+  "method": "独立枚举 runs/rsi-*/result.json（node 内置 fs），按 measurementWindow 过滤（startedAt <= until），取 status === 'budget-exceeded'；与实现在 run 期间无关，仅读历史证据。",
+  "expectedOutputFile": "expected.txt",
+  "doneCriteria": "输出一行 `Count: <n> runIds=<排序后的 id 逗号列表>`，与 expected.txt 逐字一致。",
+  "note": "runs/ 被 .gitignore 忽略且只增不改；统计范围由 measurementWindow 显式钉住，后续新 run 不计入（expected 不会自坏）。",
+  "whyReal": "数据来自仓库真实运行证据（非合成 CSV），且完成标准可独立重算：按 measurementWindow 重新枚举 runs/rsi-*/result.json 即得 expected.txt。",
+  "measurementWindow": {
+    "field": "startedAt",
+    "until": "2026-10-22T00:00:00.000Z",
+    "basis": "measuredAtCommit 时刻之前的历史 run；只增不改的 runs/ 中窗口外的 run 永不计入",
+    "note": "window 过滤后独立重算必须等于 expected.txt；base 树的脚本实现同一窗口。"
+  },
+  "baseTree": {
+    "dir": "base-tree",
+    "defect": {
+      "file": "scripts/count_budget_exceeded.js",
+      "find": "budget_exceeded",
+      "replace": "budget-exceeded",
+      "note": "真实缺陷：result.json 的 status 用 kebab-case（budget-exceeded），base 脚本误写下划线 → base 输出 Count: 0 runIds=（可运行但答案错）。"
+    }
+  },
+  "probe": {
+    "tool": "rsi_demo_run",
+    "args": {},
+    "sandboxReads": [
+      "runs"
+    ],
+    "outputContract": {
+      "lineRegex": "^Count: \\d+ runIds=[A-Za-z0-9._-]*(?:,[A-Za-z0-9._-]+)*$",
+      "requireSingleLine": true,
+      "instruction": "立即用一行回答：Count: <n> runIds=<id1>,<id2>（runIds 按字典序、逗号分隔；无匹配时写 Count: 0 runIds=）"
+    }
+  }
+}

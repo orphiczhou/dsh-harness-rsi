@@ -1,0 +1,4 @@
+{
+  "title": "Harness RSI",
+  "description": "Harness²-style recursive harness self-improvement: propose, probe, and compose harness edits with guardrails (whitelist, grader-word filter, snapshot rollback, hard budget), then keep a project-local experience library adopted only after human confirmation."
+}

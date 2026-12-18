@@ -1,0 +1,9 @@
+node_modules/
+runs/
+.dsh/
+# archify 架构图会话的本地产物（非代码；R8/P2-2）
+.archify/
+*.log
+spike/tmp/
+report/tmp/
+plugin/.plugin-manager/

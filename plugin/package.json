@@ -1,0 +1,42 @@
+{
+  "name": "@local/dsh-harness-rsi",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Harness²-style recursive harness self-improvement for DeepSeek Harness: six tools (rsi_improve / rsi_status / rsi_library_list / rsi_library_query / rsi_ab / rsi_accept) that run a Propose → Probe → Compose loop, A/B the candidates, and write to a project-local experience library only after human acceptance.",
+  "license": "MIT",
+  "author": "orphiczhou",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orphiczhou/dsh-harness-rsi.git",
+    "directory": "plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/orphiczhou/dsh-harness-rsi/issues"
+  },
+  "homepage": "https://github.com/orphiczhou/dsh-harness-rsi/tree/main/plugin#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "harness",
+    "self-improvement",
+    "rsi",
+    "ab-testing",
+    "agent"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.js", "src/*.js", "cordis.patch.yml", "locale/*.json"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
